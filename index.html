@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#c62828" />
+  <title>Maintenance - Layanan Sedang Dalam Perbaikan</title>
+  <style>
+    :root{
+      --red:#c62828;
+      --red-2:#e53935;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --shadow: 0 18px 50px rgba(17,24,39,.12);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* ===== Animated background (subtle) ===== */
+    .bg{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:-1;
+      background:
+        radial-gradient(1100px 700px at 12% 12%, rgba(198,40,40,.14), transparent 55%),
+        radial-gradient(800px 520px at 88% 18%, rgba(17,24,39,.08), transparent 55%),
+        radial-gradient(900px 650px at 65% 92%, rgba(198,40,40,.10), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 70%);
+    }
+
+    .float{
+      position:absolute;
+      width: 420px; height: 420px;
+      border-radius: 999px;
+      filter: blur(28px);
+      opacity: .55;
+      mix-blend-mode: multiply;
+      animation: drift 12s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, rgba(229,57,53,.35), rgba(198,40,40,.12) 55%, transparent 70%);
+    }
+    .float.two{
+      width: 520px; height: 520px;
+      left: 62%;
+      top: 58%;
+      opacity: .45;
+      animation-duration: 16s;
+      background: radial-gradient(circle at 40% 30%, rgba(17,24,39,.18), rgba(107,114,128,.08) 55%, transparent 70%);
+    }
+    .float.one{ left:-90px; top:-120px; }
+
+    @keyframes drift{
+      0%,100%{ transform: translate3d(0,0,0) rotate(0deg); }
+      50%{ transform: translate3d(40px, 30px, 0) rotate(10deg); }
+    }
+
+    /* ===== Layout ===== */
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 40px 18px;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      height: 6px;
+      background: linear-gradient(90deg, var(--red), var(--red-2), #ff8a80);
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 0;
+    }
+
+    @media (max-width: 860px){
+      .content{ grid-template-columns: 1fr; }
+      .side{ border-left: 0 !important; border-top: 1px solid var(--line); }
+    }
+
+    .main{
+      padding: 30px 28px 26px;
+    }
+
+    .side{
+      padding: 26px 26px 26px;
+      border-left: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #fafafa);
+    }
+
+    /* ===== Header ===== */
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(198,40,40,.08);
+      border:1px solid rgba(198,40,40,.18);
+      color: var(--red);
+      font-weight: 650;
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+
+    .pulse{
+      width:10px; height:10px;
+      border-radius: 999px;
+      background: var(--red);
+      box-shadow: 0 0 0 0 rgba(198,40,40,.45);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(198,40,40,.45); }
+      70%{ box-shadow: 0 0 0 12px rgba(198,40,40,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(198,40,40,0); }
+    }
+
+    h1{
+      margin: 14px 0 8px;
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .hr{
+      height:1px;
+      background: var(--line);
+      margin: 18px 0;
+    }
+
+    /* ===== Info blocks ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .box{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: #fff;
+    }
+    .label{
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .value{
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--red);
+      opacity:.9;
+    }
+
+    /* ===== Progress ===== */
+    .progressWrap{
+      margin-top: 18px;
+      padding: 14px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .progressTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .progressTitle{
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .progressMeta{
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: #f1f2f5;
+      border: 1px solid var(--line);
+      overflow:hidden;
+      position:relative;
+    }
+    .bar > .fill{
+      height:100%;
+      width: 35%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--red-2));
+      position:relative;
+      transition: width .6s ease;
+    }
+    .bar > .fill::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+      transform: translateX(-80%);
+      animation: shimmer 1.4s linear infinite;
+      opacity:.75;
+    }
+    @keyframes shimmer{
+      0%{ transform: translateX(-80%); }
+      100%{ transform: translateX(120%); }
+    }
+
+    /* ===== Side: services ===== */
+    .sideTitle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+
+    .list{
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .item{
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: #fff;
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+    }
+
+    .icon{
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(198,40,40,.18);
+      background: rgba(198,40,40,.08);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+
+    .item h3{
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .item p{
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .links{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      text-decoration:none;
+      font-size: 13px;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      border-color: rgba(198,40,40,.35);
+    }
+    .chip .mini{
+      width:8px; height:8px; border-radius:999px; background: var(--red);
+    }
+
+    /* ===== Footer ===== */
+    .footer{
+      padding: 14px 28px 18px;
+      border-top: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      background:#fff;
+    }
+    .footLeft{
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .footRight{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(198,40,40,.25);
+      background: rgba(198,40,40,.08);
+      color: var(--red);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(198,40,40,.12); }
+
+    /* ===== Loader dots ===== */
+    .dots{
+      display:inline-flex;
+      gap: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .dots span{
+      width: 6px; height: 6px;
+      border-radius: 999px;
+      background: var(--red);
+      opacity: .35;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .dots span:nth-child(2){ animation-delay:.15s; }
+    .dots span:nth-child(3){ animation-delay:.3s; }
+    @keyframes bounce{
+      0%,100%{ transform: translateY(0); opacity:.35; }
+      50%{ transform: translateY(-5px); opacity: .9; }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce){
+      .float, .pulse, .dots span, .bar > .fill::after{ animation: none !important; }
+      .chip:hover, .btn:hover{ transform:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="float one"></div>
+    <div class="float two"></div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" role="status" aria-live="polite">
+      <div class="topbar"></div>
+
+      <div class="content">
+        <!-- LEFT / MAIN -->
+        <div class="main">
+          <div class="badge">
+            <span class="pulse" aria-hidden="true"></span>
+            Maintenance Sedang Berjalan
+          </div>
+
+          <h1 id="title">Server Maintenance</h1>
+          <p class="subtitle" id="subtitle">
+            Mohon maaf, layanan sedang dalam proses pemeliharaan untuk peningkatan performa dan keamanan.
+            Silakan coba kembali beberapa saat lagi.
+          </p>
+
+          <div class="hr"></div>
+
+          <div class="grid">
+            <div class="box">
+              <div class="label">Perkiraan Selesai</div>
+              <div class="value">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="endTimeText">Sedang diproses…</span>
+              </div>
+            </div>
+
+            <div class="box">
+              <div class="label">Countdown</div>
+              <div class="value">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="countdown">Menghitung…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progressWrap">
+            <div class="progressTop">
+              <div class="progressTitle">
+                Status Pemeliharaan
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              </div>
+              <div class="progressMeta" id="progressMeta">Estimasi</div>
+            </div>
+            <div class="bar" aria-label="progress bar">
+              <div class="fill" id="progressFill" style="width:35%"></div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="box" style="background: #fff;">
+            <div class="label">Catatan</div>
+            <div style="font-size:13.5px; color:var(--muted); line-height:1.55">
+              Jika Anda membutuhkan bantuan mendesak, silakan hubungi admin / tim IT.
+              Kami akan mengembalikan layanan secepat mungkin.
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT / SIDE -->
+        <aside class="side">
+          <div class="sideTitle">
+            <!-- simple svg icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+              <path d="M21 3v6h-6" stroke="#c62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Layanan Terdampak
+          </div>
+
+          <ul class="list" id="serviceList">
+            <!-- Filled by JS -->
+          </ul>
+
+          <div class="links" id="serviceLinks">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="box">
+            <div class="label">Update Status</div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.55">
+              Halaman ini akan otomatis memperbarui countdown. Anda juga dapat refresh halaman jika diperlukan.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <div class="footLeft" id="footerText">
+          © <span id="year"></span> — Maintenance Notice
+        </div>
+        <div class="footRight">
+          <button class="btn" type="button" id="btnRefresh">Refresh</button>
+          <button class="btn" type="button" id="btnCopy">Copy Info</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================
+     * CONFIG — ubah sesuai kebutuhan
+     * =========================
+     */
+    const CONFIG = {
+      title: "Server Maintenance",
+      subtitle:
+        "Mohon maaf, layanan sedang dalam proses pemeliharaan untuk peningkatan performa dan keamanan. Silakan coba kembali beberapa saat lagi.",
+      // Isi endTime jika Anda ingin countdown akurat.
+      // Format aman: "YYYY-MM-DDTHH:mm:ss+07:00"
+      endTime: "2026-03-01T00:00:00+07:00", // contoh: "2026-03-29T08:00:00+07:00"
+      services: [
+        {
+          name: "Recruitment Portal",
+          desc: "Akses login & proses recruitment sementara tidak tersedia.",
+          url: "https://recruitment.indraangkola.com"
+        },
+        {
+          name: "Admin Recruitment",
+          desc: "Panel admin sedang maintenance untuk update sistem.",
+          url: "https://admin.recruitment.indraangkola.com"
+        }
+      ],
+      contact: "Tim IT / Admin",
+    };
+
+    // ===== Helpers
+    const $ = (id) => document.getElementById(id);
+
+    function formatIDTime(date) {
+      try {
+        return new Intl.DateTimeFormat("id-ID", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: "Asia/Jakarta",
+        }).format(date);
+      } catch {
+        return date.toISOString();
+      }
+    }
+
+    function pad(n){ return String(n).padStart(2,"0"); }
+
+    function formatCountdown(ms){
+      if (ms <= 0) return "Selesai (silakan refresh)";
+      const totalSec = Math.floor(ms / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const parts = [];
+      if (d) parts.push(`${d} hari`);
+      parts.push(`${pad(h)}:${pad(m)}:${pad(s)}`);
+      return parts.join(" ");
+    }
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    // ===== Render basic content
+    $("title").textContent = CONFIG.title;
+    $("subtitle").textContent = CONFIG.subtitle;
+    $("year").textContent = new Date().getFullYear();
+
+    // Services list
+    const list = $("serviceList");
+    const links = $("serviceLinks");
+
+    CONFIG.services.forEach((svc) => {
+      const li = document.createElement("li");
+      li.className = "item";
+      li.innerHTML = `
+        <div class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7h18" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 7v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 11h6" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3>${svc.name}</h3>
+          <p>${svc.desc}</p>
+        </div>
+      `;
+      list.appendChild(li);
+
+      const a = document.createElement("a");
+      a.className = "chip";
+      a.href = svc.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `<span class="mini" aria-hidden="true"></span>${new URL(svc.url).host}`;
+      links.appendChild(a);
+    });
+
+    // ===== Countdown & progress (estimasi)
+    let endDate = null;
+    if (CONFIG.endTime && !Number.isNaN(Date.parse(CONFIG.endTime))) {
+      endDate = new Date(CONFIG.endTime);
+      $("endTimeText").textContent = formatIDTime(endDate);
+      $("progressMeta").textContent = "Countdown aktif";
+    } else {
+      $("endTimeText").textContent = "Akan tersedia segera (estimasi beberapa jam)";
+      $("countdown").textContent = "—";
+      $("progressMeta").textContent = "Estimasi (tanpa end time)";
+    }
+
+    const startStamp = Date.now();
+
+    function tick(){
+      // fallback progress (kalau endTime kosong): bergerak pelan 30% -> 78%
+      if (!endDate) {
+        const elapsed = Date.now() - startStamp;
+        const pct = clamp(30 + (elapsed / (1000 * 60 * 15)) * 48, 30, 78); // naik pelan tiap 15 menit
+        $("progressFill").style.width = pct.toFixed(0) + "%";
+        return;
+      }
+
+      const now = new Date();
+      const remaining = endDate.getTime() - now.getTime();
+      $("countdown").textContent = formatCountdown(remaining);
+
+      // progress based on a 4-hour window before endTime (ubah jika perlu)
+      const windowMs = 4 * 60 * 60 * 1000;
+      const start = endDate.getTime() - windowMs;
+      const pct = clamp(((now.getTime() - start) / windowMs) * 100, 0, 100);
+      $("progressFill").style.width = pct.toFixed(0) + "%";
+
+      if (remaining <= 0) {
+        $("progressMeta").textContent = "Selesai (silakan refresh)";
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ===== Buttons
+    $("btnRefresh").addEventListener("click", () => location.reload());
+    $("btnCopy").addEventListener("click", async () => {
+      const lines = [
+        CONFIG.title,
+        CONFIG.subtitle,
+        "",
+        "Layanan terdampak:",
+        ...CONFIG.services.map(s => `- ${s.name}: ${s.url}`),
+        "",
+        endDate ? `Perkiraan selesai: ${formatIDTime(endDate)}` : "Perkiraan selesai: (belum ditentukan)",
+        `Kontak: ${CONFIG.contact}`,
+      ];
+      const text = lines.join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        $("footerText").textContent = "Info berhasil dicopy ke clipboard.";
+        setTimeout(() => {
+          $("footerText").innerHTML = `© <span id="year"></span> — Maintenance Notice`;
+          $("year").textContent = new Date().getFullYear();
+        }, 2200);
+      } catch {
+        alert("Gagal copy. Silakan copy manual dari halaman.");
+      }
+    });
+  </script>
+</body>
+</html>
